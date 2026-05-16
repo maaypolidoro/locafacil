@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocaFácil — Alugue sem fiador</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a9e6e;
+    --verde-escuro: #0f6e4c;
+    --verde-claro: #e0f5ec;
+    --verde-medio: #9fe0c8;
+    --texto: #1a1a1a;
+    --texto-sec: #555;
+    --texto-ter: #888;
+    --borda: rgba(0,0,0,0.08);
+    --bg: #f9f9f7;
+    --branco: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  h1,h2,h3,h4,.logo { font-family: 'Sora', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(249,249,247,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { font-size: 20px; font-weight: 600; color: var(--texto); }
+  .logo span { color: var(--verde); }
+  .nav-cta {
+    background: var(--verde); color: #fff;
+    padding: 8px 20px; border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--verde-escuro); }
+
+  /* HERO */
+  .hero {
+    max-width: 900px; margin: 0 auto;
+    padding: 80px 2rem 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  @media(max-width:680px){
+    .hero { grid-template-columns: 1fr; padding: 40px 1.25rem 32px; gap: 2rem; }
+    .hero-visual { display: none; }
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--verde-claro); color: var(--verde-escuro);
+    font-size: 12px; font-weight: 600; padding: 4px 14px;
+    border-radius: 999px; margin-bottom: 1.25rem;
+    font-family: 'Sora', sans-serif; letter-spacing: 0.3px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 600; line-height: 1.25;
+    color: var(--texto); margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--verde); font-style: normal; }
+  .hero p { font-size: 15px; color: var(--texto-sec); margin-bottom: 2rem; line-height: 1.7; }
+
+  /* FORM */
+  .form-group { display: flex; flex-direction: column; gap: 10px; max-width: 380px; }
+  .form-group input {
+    padding: 12px 16px; border-radius: 8px;
+    border: 1px solid var(--borda); background: var(--branco);
+    font-size: 14px; color: var(--texto); font-family: 'Inter', sans-serif;
+    outline: none; transition: border 0.2s;
+  }
+  .form-group input:focus { border-color: var(--verde); }
+  .btn-primary {
+    background: var(--verde); color: #fff;
+    padding: 13px 24px; border-radius: 8px;
+    font-size: 15px; font-weight: 600;
+    border: none; cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    text-align: center;
+  }
+  .btn-primary:hover { background: var(--verde-escuro); }
+  .btn-primary:active { transform: scale(0.98); }
+  .form-hint { font-size: 12px; color: var(--texto-ter); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 16px; padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .score-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+  .avatar-score {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--verde-claro); color: var(--verde-escuro);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 14px; font-family: 'Sora', sans-serif;
+  }
+  .score-name { font-size: 14px; font-weight: 600; color: var(--texto); }
+  .score-sub { font-size: 12px; color: var(--texto-ter); }
+  .score-badge {
+    margin-left: auto; background: var(--verde-claro);
+    color: var(--verde-escuro); font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px; font-family: 'Sora', sans-serif;
+  }
+  .score-meter { margin-bottom: 1rem; }
+  .score-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--texto-ter); margin-bottom: 6px; }
+  .score-bar { height: 8px; background: var(--verde-claro); border-radius: 999px; overflow: hidden; }
+  .score-fill { height: 100%; background: var(--verde); border-radius: 999px; width: 78%; }
+  .score-num { font-size: 28px; font-weight: 600; color: var(--verde); font-family: 'Sora', sans-serif; margin-bottom: 4px; }
+  .score-items { display: flex; flex-direction: column; gap: 6px; margin-top: 1rem; border-top: 1px solid var(--borda); padding-top: 1rem; }
+  .score-item { display: flex; justify-content: space-between; font-size: 12px; }
+  .score-item span:first-child { color: var(--texto-sec); }
+  .score-item span:last-child { font-weight: 500; color: var(--texto); }
+  .ok { color: var(--verde) !important; }
+
+  /* SEÇÕES */
+  .section { max-width: 900px; margin: 0 auto; padding: 60px 2rem; }
+  @media(max-width:680px){ .section { padding: 40px 1.25rem; } }
+  .section-tag {
+    font-size: 12px; font-weight: 600; color: var(--verde);
+    text-transform: uppercase; letter-spacing: 1px;
+    font-family: 'Sora', sans-serif; margin-bottom: 8px;
+  }
+  .section-title { font-size: clamp(20px, 3vw, 26px); font-weight: 600; margin-bottom: 8px; }
+  .section-sub { font-size: 15px; color: var(--texto-sec); max-width: 560px; margin-bottom: 2rem; }
+  hr.div { border: none; border-top: 1px solid var(--borda); max-width: 900px; margin: 0 auto; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--branco); border: 1px solid var(--borda);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--verde-claro); color: var(--verde-escuro);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 12px;
+  }
+  .card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .card p { font-size: 13px; color: var(--texto-sec); line-height: 1.55; }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 16px; padding: 1.1rem 0; border-bottom: 1px solid var(--borda); }
+  .step:last-child { border-bottom: none; }
+  .step-n {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--verde-claro); color: var(--verde-escuro);
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; font-family: 'Sora', sans-serif;
+  }
+  .step h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .step p { font-size: 13px; color: var(--texto-sec); }
+
+  /* PLANOS */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .plan {
+    background: var(--branco); border: 1px solid var(--borda);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .plan.popular { border: 2px solid var(--verde); }
+  .popular-tag {
+    font-size: 11px; font-weight: 600;
+    background: var(--verde-claro); color: var(--verde-escuro);
+    padding: 3px 10px; border-radius: 999px;
+    display: inline-block; margin-bottom: 10px;
+    font-family: 'Sora', sans-serif;
+  }
+  .plan h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .plan-price { font-size: 26px; font-weight: 600; color: var(--texto); margin: 10px 0 4px; font-family: 'Sora', sans-serif; }
+  .plan-price small { font-size: 13px; font-weight: 400; color: var(--texto-ter); }
+  .plan-desc { font-size: 13px; color: var(--texto-sec); margin-bottom: 14px; }
+  .plan-feat { font-size: 13px; color: var(--texto-sec); padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+  .plan-feat::before { content: '✓'; color: var(--verde); font-weight: 600; }
+  .plan-btn {
+    display: block; text-align: center; margin-top: 1.25rem;
+    background: var(--verde); color: #fff;
+    padding: 10px; border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: background 0.2s;
+    font-family: 'Sora', sans-serif;
+  }
+  .plan-btn:hover { background: var(--verde-escuro); }
+  .plan-btn.outline {
+    background: transparent; color: var(--verde);
+    border: 1.5px solid var(--verde);
+  }
+  .plan-btn.outline:hover { background: var(--verde-claro); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--borda); }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 0; cursor: pointer;
+    font-size: 14px; font-weight: 500; color: var(--texto);
+    font-family: 'Sora', sans-serif;
+  }
+  .faq-q:hover { color: var(--verde); }
+  .faq-icon { font-size: 18px; color: var(--texto-ter); transition: transform 0.2s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { font-size: 13px; color: var(--texto-sec); line-height: 1.6; padding-bottom: 1rem; display: none; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    background: var(--verde); color: #fff;
+    padding: 60px 2rem; text-align: center;
+  }
+  .footer-cta h2 { font-size: clamp(20px,3vw,28px); font-weight: 600; margin-bottom: 8px; color: #fff; }
+  .footer-cta p { font-size: 15px; opacity: 0.85; margin-bottom: 2rem; }
+  .footer-cta input {
+    padding: 12px 16px; border-radius: 8px;
+    border: none; background: rgba(255,255,255,0.15);
+    color: #fff; font-size: 14px; width: 260px;
+    font-family: 'Inter', sans-serif; outline: none;
+    margin-right: 8px; margin-bottom: 8px;
+  }
+  .footer-cta input::placeholder { color: rgba(255,255,255,0.7); }
+  .btn-white {
+    background: #fff; color: var(--verde-escuro);
+    padding: 12px 24px; border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    border: none; cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .btn-white:hover { opacity: 0.9; }
+
+  /* WHATSAPP */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: #25D366; color: #fff;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    text-decoration: none; transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 28px; height: 28px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--branco); border-top: 1px solid var(--borda);
+    padding: 1.5rem 2rem;
+  }
+  .footer-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .footer-inner span { font-size: 12px; color: var(--texto-ter); }
+
+  /* ANIMAÇÃO */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.6s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none; background: var(--verde-claro); color: var(--verde-escuro);
+    padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    font-family: 'Sora', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Loca<span>Fácil</span></div>
+    <a href="https://wa.me/5512996026169?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20LocaFácil" class="nav-cta" target="_blank">Falar com consultor</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fade-up">
+    <div class="pill">✦ Para imobiliárias</div>
+    <h1>Feche mais contratos sem depender de <em>fiador</em></h1>
+    <p>O LocaFácil cria um score de reputação para inquilinos. Bom histórico = aluga sem fiador. Simples assim.</p>
+    <div class="form-group fade-up delay-1">
+      <input type="text" id="nome" placeholder="Nome da imobiliária" />
+      <input type="email" id="email" placeholder="Seu melhor e-mail" />
+      <button class="btn-primary" onclick="enviarForm()">Quero testar grátis por 30 dias</button>
+      <div class="success-msg" id="success">✓ Recebemos seu contato! Te ligamos em breve pelo WhatsApp.</div>
+      <p class="form-hint">Sem cartão de crédito · Sem compromisso</p>
+    </div>
+  </div>
+  <div class="hero-visual fade-up delay-2">
+    <div class="score-card-header">
+      <div class="avatar-score">MR</div>
+      <div>
+        <div class="score-name">Marcos Ribeiro</div>
+        <div class="score-sub">Inquilino verificado</div>
+      </div>
+      <div class="score-badge">✓ Aprovado</div>
+    </div>
+    <div class="score-num">780</div>
+    <div class="score-meter">
+      <div class="score-label"><span>Score LocaFácil</span><span>Excelente</span></div>
+      <div class="score-bar"><div class="score-fill"></div></div>
+    </div>
+    <div class="score-items">
+      <div class="score-item"><span>Pagamentos em dia</span><span class="ok">36 meses ✓</span></div>
+      <div class="score-item"><span>Conservação do imóvel</span><span class="ok">Ótima ✓</span></div>
+      <div class="score-item"><span>Histórico na plataforma</span><span class="ok">3 anos ✓</span></div>
+      <div class="score-item"><span>Ações de despejo</span><span class="ok">Nenhuma ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- POR QUÊ -->
+<section class="section">
+  <div class="section-tag">Por que o LocaFácil</div>
+  <div class="section-title">O fiador trava bons negócios toda semana</div>
+  <p class="section-sub">Inquilinos com ótimo histórico não conseguem alugar por falta de fiador. Sua imobiliária perde contratos. O LocaFácil resolve isso com dados reais.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Score baseado em histórico real</h3>
+      <p>Pagamentos, conservação e tempo de contrato formam o score do inquilino.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✅</div>
+      <h3>Badge "Inquilino verificado"</h3>
+      <p>Aprovados ganham um selo válido em toda a rede de imobiliárias parceiras.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Risco continua com o inquilino</h3>
+      <p>Não pagar = perde o score e o acesso à rede. Sua imobiliária age normalmente.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏘️</div>
+      <h3>Efeito de rede crescente</h3>
+      <p>Quanto mais imobiliárias usam, mais valioso o score fica para todos.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- COMO FUNCIONA -->
+<section class="section">
+  <div class="section-tag">Como funciona</div>
+  <div class="section-title">Quatro passos. Zero complicação.</div>
+  <p class="section-sub">Sua equipe aprende em minutos. Funciona pelo navegador, sem instalação.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div>
+        <h4>Sua imobiliária se cadastra</h4>
+        <p>Assine o plano e comece em minutos. Sem instalação, sem contrato longo.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div>
+        <h4>Convide o inquilino para a plataforma</h4>
+        <p>Ele preenche os dados e autoriza o uso do histórico conforme a LGPD.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div>
+        <h4>Score é gerado automaticamente</h4>
+        <p>A plataforma calcula e entrega um relatório claro para sua decisão.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div>
+        <h4>Contrato fechado, histórico cresce</h4>
+        <p>Cada mês de pagamento em dia alimenta o score do inquilino na rede.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PLANOS -->
+<section class="section">
+  <div class="section-tag">Planos</div>
+  <div class="section-title">Simples e previsível</div>
+  <p class="section-sub">Sem taxa de setup. Cancele quando quiser.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Básico</h3>
+      <div class="plan-price">R$197 <small>/ mês</small></div>
+      <p class="plan-desc">Até 20 consultas por mês. Ideal para imobiliárias menores.</p>
+      <div class="plan-feat">20 consultas/mês</div>
+      <div class="plan-feat">Relatório de score</div>
+      <div class="plan-feat">Suporte por e-mail</div>
+      <a href="https://wa.me/5512996026169?text=Olá!%20Tenho%20interesse%20no%20plano%20Básico%20do%20LocaFácil" class="plan-btn outline" target="_blank">Começar grátis</a>
+    </div>
+    <div class="plan popular">
+      <div class="popular-tag">Mais popular</div>
+      <h3>Pro</h3>
+      <div class="plan-price">R$397 <small>/ mês</small></div>
+      <p class="plan-desc">Consultas ilimitadas e badge na rede de parceiros.</p>
+      <div class="plan-feat">Consultas ilimitadas</div>
+      <div class="plan-feat">Badge verificado na rede</div>
+      <div class="plan-feat">Histórico completo</div>
+      <div class="plan-feat">Suporte prioritário</div>
+      <a href="https://wa.me/5512996026169?text=Olá!%20Tenho%20interesse%20no%20plano%20Pro%20do%20LocaFácil" class="plan-btn" target="_blank">Começar grátis</a>
+    </div>
+    <div class="plan">
+      <h3>Anual</h3>
+      <div class="plan-price">−20% <small>desconto</small></div>
+      <p class="plan-desc">Qualquer plano no anual com 2 meses grátis incluídos.</p>
+      <div class="plan-feat">Todos os recursos Pro</div>
+      <div class="plan-feat">2 meses grátis</div>
+      <div class="plan-feat">Fatura única anual</div>
+      <a href="https://wa.me/5512996026169?text=Olá!%20Tenho%20interesse%20no%20plano%20Anual%20do%20LocaFácil" class="plan-btn outline" target="_blank">Falar com consultor</a>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-tag">Dúvidas</div>
+  <div class="section-title">Perguntas frequentes</div>
+  <br>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">O inquilino precisa autorizar a consulta? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Sim. O LocaFácil é 100% compatível com a LGPD. O inquilino recebe um convite e autoriza expressamente antes de qualquer consulta.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">E se o inquilino não pagar? A imobiliária perde dinheiro? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Não. O LocaFácil não é uma garantidora — é uma plataforma de informação e reputação. Sua imobiliária continua realizando o despejo normalmente como sempre fez. O que muda é que o inquilino perde o score e o acesso à rede inteira.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Preciso instalar algum software? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Não. O LocaFácil funciona 100% pelo navegador, em qualquer dispositivo. Sua equipe acessa em segundos.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Como o score é calculado? <span class="faq-icon">+</span></div>
+    <div class="faq-a">O score considera: histórico de pagamentos, conservação do imóvel, tempo de uso da plataforma e eventuais ações de despejo registradas na rede. Quanto mais histórico, mais preciso e confiável o score.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">O período de teste é realmente grátis? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Sim. 30 dias gratuitos, sem cartão de crédito, sem compromisso. Você testa com a sua imobiliária e só assina se quiser continuar.</div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>Pronto para fechar mais contratos?</h2>
+  <p>Teste grátis por 30 dias. Sem cartão de crédito.</p>
+  <div>
+    <input type="email" id="email-footer" placeholder="Seu e-mail" />
+    <button class="btn-white" onclick="enviarFooter()">Começar agora</button>
+  </div>
+  <div id="success-footer" style="display:none;margin-top:12px;font-size:14px;opacity:0.9;">✓ Recebemos! Te ligamos em breve pelo WhatsApp.</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo">Loca<span style="color:var(--verde)">Fácil</span></div>
+    <span>© 2025 LocaFácil · Todos os direitos reservados</span>
+    <span>contato via WhatsApp: (12) 99602-6169</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a class="wa-float" href="https://wa.me/5512996026169?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20LocaFácil" target="_blank" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.492.675 4.83 1.852 6.84L2 30l7.35-1.82A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.57 11.57 0 01-5.9-1.616l-.424-.252-4.36 1.08 1.1-4.252-.276-.436A11.6 11.6 0 014.4 16C4.4 9.593 9.593 4.4 16 4.4S27.6 9.593 27.6 16 22.407 27.6 16 27.6zm6.36-8.68c-.348-.176-2.06-1.016-2.38-1.132-.32-.12-.552-.176-.784.176-.232.348-.9 1.132-1.104 1.368-.2.232-.404.26-.752.084-.348-.176-1.472-.544-2.804-1.728-1.036-.924-1.736-2.064-1.94-2.412-.2-.348-.02-.536.152-.708.156-.156.348-.404.524-.608.172-.2.228-.348.348-.58.116-.232.06-.436-.028-.612-.088-.176-.784-1.892-1.076-2.592-.284-.68-.572-.588-.784-.596l-.668-.012c-.232 0-.608.088-.928.436-.32.348-1.22 1.192-1.22 2.908s1.248 3.372 1.42 3.604c.176.232 2.456 3.748 5.952 5.256.832.36 1.48.576 1.988.736.836.268 1.596.228 2.196.14.672-.1 2.06-.844 2.352-1.66.292-.812.292-1.508.204-1.656-.084-.148-.312-.232-.66-.408z"/>
+  </svg>
+</a>
+
+<script>
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+function enviarForm() {
+  var nome = document.getElementById('nome').value.trim();
+  var email = document.getElementById('email').value.trim();
+  if (!nome || !email) { alert('Preencha o nome e o e-mail para continuar.'); return; }
+  document.getElementById('success').style.display = 'block';
+  document.getElementById('nome').value = '';
+  document.getElementById('email').value = '';
+  setTimeout(function(){
+    window.open('https://wa.me/5512996026169?text=Olá!%20Me%20chamo%20' + encodeURIComponent(nome) + '%20e%20tenho%20interesse%20no%20LocaFácil.%20E-mail:%20' + encodeURIComponent(email), '_blank');
+  }, 800);
+}
+
+function enviarFooter() {
+  var email = document.getElementById('email-footer').value.trim();
+  if (!email) { alert('Digite seu e-mail para continuar.'); return; }
+  document.getElementById('success-footer').style.display = 'block';
+  document.getElementById('email-footer').value = '';
+  setTimeout(function(){
+    window.open('https://wa.me/5512996026169?text=Olá!%20Tenho%20interesse%20no%20LocaFácil.%20E-mail:%20' + encodeURIComponent(email), '_blank');
+  }, 800);
+}
+</script>
+</body>
+</html>
